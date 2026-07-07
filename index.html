@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discovery Call Playbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --soil:#1B1810;
+    --soil-2:#242018;
+    --paper:#F1E9D8;
+    --paper-2:#E7DDC6;
+    --sage:#5F7052;
+    --sage-deep:#48532F;
+    --wheat:#C79A2E;
+    --rust:#8B4C34;
+    --ink:#24201A;
+    --cream:#EDE6D6;
+    --line: rgba(241,233,216,0.18);
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--soil);
+    color:var(--cream);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.55;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    margin:0;
+    font-weight:600;
+  }
+  .mono{ font-family:'IBM Plex Mono', monospace; letter-spacing:0.03em; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    max-width:920px;
+    margin:0 auto;
+    padding:96px 24px 56px;
+  }
+  .eyebrow{
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:0.14em;
+    color:var(--wheat);
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(34px,5vw,54px);
+    line-height:1.1;
+    color:var(--cream);
+    max-width:16ch;
+  }
+  .hero p.sub{
+    max-width:58ch;
+    margin-top:22px;
+    font-size:17px;
+    color:rgba(237,230,214,0.78);
+  }
+  .stat-row{
+    display:flex;
+    flex-wrap:wrap;
+    gap:28px;
+    margin-top:40px;
+    border-top:1px solid var(--line);
+    padding-top:28px;
+  }
+  .stat{ min-width:130px; }
+  .stat .num{
+    font-family:'Fraunces', serif;
+    font-size:32px;
+    color:var(--wheat);
+  }
+  .stat .label{
+    font-size:12.5px;
+    color:rgba(237,230,214,0.6);
+    margin-top:4px;
+  }
+  .stat-note{
+    max-width:920px;
+    margin:0 auto;
+    padding:0 24px 60px;
+    font-size:13px;
+    color:rgba(237,230,214,0.45);
+  }
+
+  section{ max-width:920px; margin:0 auto; padding:0 24px 84px; }
+  .section-head{ margin-bottom:32px; }
+  .section-head .eyebrow{ margin-bottom:10px; }
+  .section-head h2{ font-size:28px; color:var(--cream); }
+  .section-head p{ margin-top:12px; color:rgba(237,230,214,0.7); font-size:15px; max-width:60ch; }
+
+  /* ---------- FRAMEWORK TOGGLE ---------- */
+  .toggle-row{ display:flex; gap:10px; margin-bottom:28px; }
+  .toggle-btn{
+    background:transparent;
+    border:1px solid var(--sage);
+    color:var(--cream);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13px;
+    padding:10px 18px;
+    border-radius:3px;
+    cursor:pointer;
+    transition:background 0.2s ease, color 0.2s ease;
+  }
+  .toggle-btn.active{ background:var(--sage); color:var(--soil); font-weight:500; }
+  .toggle-btn:focus-visible{ outline:2px solid var(--wheat); outline-offset:2px; }
+
+  .framework-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
+    gap:16px;
+  }
+  .qcard{
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:6px;
+    padding:22px 22px 24px;
+    border:1px solid var(--paper-2);
+  }
+  .qcard .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--sage-deep);
+    margin-bottom:8px;
+    display:block;
+  }
+  .qcard h3{ font-size:17px; color:var(--ink); margin-bottom:10px; }
+  .qcard p{ font-size:14px; color:#4a4536; }
+  .framework-set{ display:none; }
+  .framework-set.active{ display:grid; }
+
+  .callout{
+    margin-top:20px;
+    background:var(--soil-2);
+    border:1px solid var(--sage);
+    border-left:3px solid var(--wheat);
+    border-radius:6px;
+    padding:20px 24px;
+  }
+  .callout-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--wheat);
+    display:block;
+    margin-bottom:10px;
+  }
+  .callout p{ font-size:14.5px; color:rgba(237,230,214,0.88); margin:0; }
+
+  .case-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(300px,1fr));
+    gap:18px;
+  }
+  .case-item{
+    background:var(--paper);
+    border-radius:6px;
+    overflow:hidden;
+    border:1px solid var(--paper-2);
+  }
+  .case-item .quote{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-size:17px;
+    color:var(--ink);
+    padding:22px 24px 16px;
+  }
+  .case-item .reveal{
+    background:var(--soil-2);
+    color:rgba(237,230,214,0.88);
+    font-size:14px;
+    padding:16px 24px 20px;
+    border-top:3px solid var(--sage);
+  }
+  .case-item .kicker{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--wheat);
+    display:block;
+    margin-bottom:6px;
+  }
+  .case-outcome{
+    margin-top:18px;
+    background:var(--soil-2);
+    border-radius:6px;
+    padding:20px 24px;
+    border:1px solid var(--line);
+  }
+  .case-outcome .kicker{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    color:var(--wheat);
+    display:block;
+    margin-bottom:8px;
+  }
+  .case-outcome p{ font-size:14.5px; color:rgba(237,230,214,0.88); margin:0; }
+
+  /* ---------- TRANSLATION TABLE ---------- */
+  .translate-table{
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    border-radius:6px;
+    overflow:hidden;
+  }
+  .trow{
+    display:grid;
+    grid-template-columns:1fr 28px 1fr;
+    gap:0;
+    align-items:stretch;
+  }
+  .tcell{
+    padding:18px 20px;
+    font-size:14px;
+  }
+  .tcell.raw{ background:var(--soil-2); color:rgba(237,230,214,0.85); border-left:3px solid var(--rust); }
+  .tcell.narrative{ background:var(--paper); color:var(--ink); border-left:3px solid var(--sage); }
+  .tarrow{
+    display:flex; align-items:center; justify-content:center;
+    background:var(--soil);
+    color:var(--wheat);
+    font-size:14px;
+  }
+  .tcell .kicker{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    text-transform:uppercase;
+    letter-spacing:0.08em;
+    display:block;
+    margin-bottom:6px;
+  }
+  .tcell.raw .kicker{ color:rgba(237,230,214,0.45); }
+  .tcell.narrative .kicker{ color:var(--sage-deep); }
+
+  @media (max-width:640px){
+    .trow{ grid-template-columns:1fr; }
+    .tarrow{ padding:6px 0; }
+  }
+
+  /* ---------- CHECKLIST ---------- */
+  .flow{ display:flex; flex-direction:column; gap:14px; }
+  .step{
+    background:var(--paper);
+    color:var(--ink);
+    border-radius:6px;
+    padding:18px 22px;
+    display:flex;
+    gap:16px;
+    align-items:flex-start;
+    border:1px solid var(--paper-2);
+    transition:opacity 0.2s ease;
+  }
+  .step.done{ opacity:0.55; }
+  .step .num-badge{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:var(--cream);
+    background:var(--sage-deep);
+    width:26px; height:26px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+    margin-top:2px;
+  }
+  .step .content h3{ font-size:16px; margin-bottom:4px; }
+  .step .content p{ font-size:13.5px; color:#4a4536; margin:0; }
+  .step .check{
+    margin-left:auto;
+    flex-shrink:0;
+    width:22px; height:22px;
+    border:2px solid var(--sage-deep);
+    border-radius:4px;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center;
+    background:transparent;
+  }
+  .step .check.checked{ background:var(--sage-deep); }
+  .step .check.checked::after{ content:'✓'; color:var(--paper); font-size:14px; }
+  .reset-row{ margin-top:18px; }
+  .reset-btn{
+    background:transparent; border:1px solid var(--line); color:rgba(237,230,214,0.6);
+    font-family:'IBM Plex Mono', monospace; font-size:12px; padding:8px 14px; border-radius:3px; cursor:pointer;
+  }
+  .reset-btn:hover{ border-color:var(--wheat); color:var(--wheat); }
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:40px 24px 60px;
+    max-width:920px;
+    margin:0 auto;
+    font-size:13px;
+    color:rgba(237,230,214,0.55);
+  }
+  footer a{ color:var(--wheat); }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="eyebrow">Discovery Playbook</div>
+  <h1>A reusable framework for qualifying and translating technical pain into a solution narrative</h1>
+  <p class="sub">Formalized from the discovery process I ran during my Todd Agriscience internship, where customer conversations turned into proposals a buyer could actually act on.</p>
+  <div class="stat-row">
+    <div class="stat"><div class="num">50+</div><div class="label mono">Accounts managed in pipeline</div></div>
+    <div class="stat"><div class="num">5</div><div class="label mono">Tailored proposals delivered</div></div>
+    <div class="stat"><div class="num">2</div><div class="label mono">Signed partnerships</div></div>
+    <div class="stat"><div class="num">15%</div><div class="label mono">Conversion rate</div></div>
+  </div>
+</section>
+<p class="stat-note">Figures reflect actual outcomes from my Consulting Intern role at Todd Agriscience. The framework and examples below are a general reusable version, not transcripts of those specific calls.</p>
+
+<section>
+  <div class="section-head">
+    <div class="eyebrow">Qualification</div>
+    <h2>Two lenses for the same call</h2>
+    <p>MEDDIC works best when the sale is technical and multiple stakeholders sign off. BANT works best when the buyer is a single decision maker moving fast. I choose based on how the account looks going into the call.</p>
+  </div>
+
+  <div class="toggle-row">
+    <button class="toggle-btn" data-set="meddic">MEDDIC</button>
+    <button class="toggle-btn active" data-set="bant">BANT</button>
+  </div>
+
+  <div class="framework-set" id="meddic" style="display:none;">
+    <div class="framework-grid">
+      <div class="qcard"><span class="tag">Metrics</span><h3>Name the number</h3><p>What operational metric would prove this problem is costing you? Yield loss, downtime hours, cost per acre.</p></div>
+      <div class="qcard"><span class="tag">Economic Buyer</span><h3>Find who signs</h3><p>Who approves a new vendor or process change here, and have I spoken with them yet?</p></div>
+      <div class="qcard"><span class="tag">Decision Criteria</span><h3>Define the bar</h3><p>What does the ideal solution need to do that your current approach can't?</p></div>
+      <div class="qcard"><span class="tag">Decision Process</span><h3>Map the path</h3><p>Walk me through what happens between now and a signed agreement: technical review, budget approval, anyone else involved.</p></div>
+      <div class="qcard"><span class="tag">Identify Pain</span><h3>Surface the cost</h3><p>What's the cost of doing nothing about this for another year?</p></div>
+      <div class="qcard"><span class="tag">Champion</span><h3>Locate the advocate</h3><p>Who inside the company is already pushing for a change here?</p></div>
+    </div>
+  </div>
+
+  <div class="framework-set active" id="bant">
+    <div class="framework-grid">
+      <div class="qcard"><span class="tag">Budget</span><h3>Confirm funding</h3><p>Is there budget allocated for solving this, or would it need to be built into next year's plan?</p></div>
+      <div class="qcard"><span class="tag">Authority</span><h3>Check sign off</h3><p>Besides yourself, who else needs to approve this?</p></div>
+      <div class="qcard"><span class="tag">Need</span><h3>Test urgency</h3><p>What's driving the urgency behind this now versus six months ago?</p></div>
+      <div class="qcard"><span class="tag">Timeline</span><h3>Anchor the date</h3><p>When do you need a solution in place by?</p></div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <span class="callout-tag">From Todd Agriscience</span>
+    <p>Most of my accounts were early stage farm operations, often a single founder or operations lead making the call directly, with no separate technical reviewer to loop in. That single decision maker structure is exactly what BANT is built for, so I leaned on it far more than MEDDIC in that role.</p>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <div class="eyebrow">Real Case</div>
+    <h2>One deal, reframed</h2>
+    <p>This is one of the two signed partnerships from my internship, generalized slightly. The client's own words point at a symptom. Discovery is what gets you to the actual constraint underneath it.</p>
+  </div>
+
+  <div class="case-grid">
+    <div class="case-item">
+      <div class="quote">"We want higher quality crops and healthier soil, but we don't know which changes will give us the biggest return."</div>
+      <div class="reveal"><span class="kicker">What was underneath it</span>They weren't short on ambition, they were short on a way to rank which interventions mattered. Every change looked equally worth trying, so nothing got prioritized.</div>
+    </div>
+    <div class="case-item">
+      <div class="quote">"We're making decisions based on experience instead of all the available research because there's simply too much information."</div>
+      <div class="reveal"><span class="kicker">What was underneath it</span>The real constraint wasn't a lack of research, it was no filter for turning research into a decision. Experience was filling the gap because the volume of available information had become unusable.</div>
+    </div>
+  </div>
+
+  <div class="case-outcome">
+    <span class="kicker">The proposal that got signed</span>
+    <p>It didn't pitch more data collection. It pitched a way to prioritize the research and data they already had access to, tied to the return each change was likely to produce. That's the version that closed.</p>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <div class="eyebrow">Translation</div>
+    <h2>Technical input, business narrative</h2>
+    <p>The real skill in a technical discovery call is not collecting answers, it's converting them. Every technical detail a prospect gives you needs to come back as a consequence a buyer feels.</p>
+  </div>
+
+  <div class="translate-table">
+    <div class="trow">
+      <div class="tcell raw"><span class="kicker">What they said</span>Our current soil sampling only happens twice a season.</div>
+      <div class="tarrow">→</div>
+      <div class="tcell narrative"><span class="kicker">What I say back</span>You're making six months of decisions on data that's already gone stale by the time you get it.</div>
+    </div>
+    <div class="trow">
+      <div class="tcell raw"><span class="kicker">What they said</span>We don't have a dedicated process engineer on staff.</div>
+      <div class="tarrow">→</div>
+      <div class="tcell narrative"><span class="kicker">What I say back</span>Every technical decision runs through someone already stretched across five other projects, so speed is the real cost.</div>
+    </div>
+    <div class="trow">
+      <div class="tcell raw"><span class="kicker">What they said</span>Our systems don't talk to each other. Data is split across three tools.</div>
+      <div class="tarrow">→</div>
+      <div class="tcell narrative"><span class="kicker">What I say back</span>You're spending hours reconciling numbers instead of acting on them.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-head">
+    <div class="eyebrow">Call Flow</div>
+    <h2>The five stages, in order</h2>
+    <p>Check items off as you move through a live call. This resets each time you reload the page.</p>
+  </div>
+
+  <div class="flow" id="flow">
+    <div class="step" data-step="1">
+      <div class="num-badge">1</div>
+      <div class="content"><h3>Open</h3><p>Confirm the time, state the purpose plainly, ask permission to ask questions.</p></div>
+      <div class="check"></div>
+    </div>
+    <div class="step" data-step="2">
+      <div class="num-badge">2</div>
+      <div class="content"><h3>Explore</h3><p>Ask open questions about their current state and where it's breaking down.</p></div>
+      <div class="check"></div>
+    </div>
+    <div class="step" data-step="3">
+      <div class="num-badge">3</div>
+      <div class="content"><h3>Qualify</h3><p>Run the call through MEDDIC or BANT, whichever fits the account.</p></div>
+      <div class="check"></div>
+    </div>
+    <div class="step" data-step="4">
+      <div class="num-badge">4</div>
+      <div class="content"><h3>Translate</h3><p>Restate their technical pain back as a business consequence, in their language.</p></div>
+      <div class="check"></div>
+    </div>
+    <div class="step" data-step="5">
+      <div class="num-badge">5</div>
+      <div class="content"><h3>Confirm next step</h3><p>Agree on a specific next step and date before the call ends. No open loops.</p></div>
+      <div class="check"></div>
+    </div>
+  </div>
+  <div class="reset-row"><button class="reset-btn" id="resetBtn">Reset checklist</button></div>
+</section>
+
+<footer>
+  <p>Part of a BDR portfolio series referencing my work at Todd Agriscience. See also the <a href="https://swaarthir.github.io/Tracking-System-/" target="_blank" rel="noopener">Sales Pipeline Tracking System</a> and the <a href="#" target="_blank" rel="noopener">Outbound Cadence for Iris</a>.</p>
+</footer>
+
+<script>
+  document.querySelectorAll('.toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const target = btn.dataset.set;
+      document.querySelectorAll('.framework-set').forEach(set => {
+        set.style.display = (set.id === target) ? 'grid' : 'none';
+        set.classList.toggle('active', set.id === target);
+      });
+    });
+  });
+
+  document.querySelectorAll('.check').forEach(check => {
+    check.addEventListener('click', () => {
+      check.classList.toggle('checked');
+      check.closest('.step').classList.toggle('done');
+    });
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => {
+    document.querySelectorAll('.check').forEach(c => c.classList.remove('checked'));
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('done'));
+  });
+</script>
+
+</body>
+</html>
